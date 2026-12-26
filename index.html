@@ -439,7 +439,7 @@
           <h1>Mission: Make Teju Smile</h1>
           <p>Catch <b>peanuts (+1)</b> and <b>Purritto (+3)</b> while dodging bombs &amp; ice cubes!</p>
           <button class="cta" id="startBtn" type="button">Start Mission</button>
-          <div class="touch-hint">Drag on screen, tap ◀ / ▶, or use ← / → keys</div>
+          <div class="touch-hint">Drag on screen or tap ◀ / ▶</div>
         </div>
       </div>
 
@@ -733,6 +733,36 @@
       }
     }
 
+    // ======================================
+    // WINNING QUOTES — EDIT OR REMOVE HERE
+    // ======================================
+
+    const WIN_QUOTES = [
+      "Is khushi mein, ek call hojaye?    - Purritto😉",
+      "You did it! Now, let's celebrate with a peanut butter sandwich.    - Purritto😉",
+      "Your smile is contagious! Keep spreading the joy.    - Purritto😉",
+      "I made Teju smile! That's a superpower right there.   - Purritto😉",
+    ];
+
+    let lastWinQuoteIndex = -1;
+
+    function getRandomWinQuote() {
+      if (WIN_QUOTES.length === 0) return "";
+
+      if (WIN_QUOTES.length === 1) {
+        lastWinQuoteIndex = 0;
+        return WIN_QUOTES[0];
+      }
+
+      let index;
+      do {
+        index = Math.floor(Math.random() * WIN_QUOTES.length);
+      } while (index === lastWinQuoteIndex);
+
+      lastWinQuoteIndex = index;
+      return WIN_QUOTES[index];
+    }
+
     function endGame(victory) {
       state.phase = "ending";
       state.victory = victory;
@@ -751,6 +781,14 @@
           ? "Mission Complete!"
           : "Still Smiling!";
         document.getElementById("endScoreText").textContent = `🥜 Score: ${state.score}`;
+
+        if (victory) {
+          document.querySelector(".quote").textContent = getRandomWinQuote();
+        } else {
+          document.querySelector(".quote").textContent =
+            "Some missions aren't about winning. Sometimes, they're just about making someone smile.    - Purritto😉";
+        }
+
         endOverlay.classList.remove("hidden");
       }, 2800);
     }
